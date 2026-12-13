@@ -1,0 +1,345 @@
+{
+  "city": "Paris",
+  "currency": "EUR",
+  "prediction": "advertised listing price in EUR (local currency, not converted)",
+  "model_type": "hist_gradient_boosting",
+  "model_settings": {
+    "learning_rate": 0.05,
+    "max_iter": 500,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "target_transform": "trained on log(1 + price); predictions are converted back to price",
+  "feature_groups": [
+    "property",
+    "location",
+    "booking",
+    "amenities",
+    "host",
+    "reviews"
+  ],
+  "numeric_features": [
+    "latitude",
+    "longitude",
+    "accommodates",
+    "bedrooms",
+    "minimum_nights",
+    "maximum_nights",
+    "amenity_count",
+    "has_wifi",
+    "has_kitchen",
+    "has_air_conditioning",
+    "has_pool",
+    "has_free_parking",
+    "has_washer",
+    "has_dedicated_workspace",
+    "has_elevator",
+    "host_response_rate",
+    "host_acceptance_rate",
+    "host_total_listings_count",
+    "review_scores_rating",
+    "review_scores_accuracy",
+    "review_scores_cleanliness",
+    "review_scores_checkin",
+    "review_scores_communication",
+    "review_scores_location"
+  ],
+  "categorical_features": [
+    "neighbourhood",
+    "property_type",
+    "room_type",
+    "instant_bookable",
+    "host_response_time",
+    "host_is_superhost",
+    "host_has_profile_pic",
+    "host_identity_verified"
+  ],
+  "trained_on": "training hosts of the final host-grouped split",
+  "split_seed": 2026,
+  "test_size": 0.2,
+  "train_listings": 51864,
+  "train_hosts": 41520,
+  "test_listings": 12764,
+  "test_hosts": 10381,
+  "training_price_p99": 600.0,
+  "training_median_price": 80.0,
+  "cv_mae_mean": 40.05096735029538,
+  "test_mae": 36.115393984357304,
+  "test_rmse": 125.79488921949998,
+  "test_r2": 0.25658132666070743,
+  "test_mdape_pct": 21.87230484670865,
+  "test_ordinary_mae": 29.120343763338656,
+  "baseline_test_mae": 52.45142588530241,
+  "input_profile": {
+    "numeric": {
+      "latitude": {
+        "min": 48.81317,
+        "max": 48.90491,
+        "missing_allowed": false
+      },
+      "longitude": {
+        "min": 2.22868,
+        "max": 2.46705,
+        "missing_allowed": false
+      },
+      "accommodates": {
+        "min": 1.0,
+        "max": 16.0,
+        "missing_allowed": false
+      },
+      "bedrooms": {
+        "min": 1.0,
+        "max": 50.0,
+        "missing_allowed": true
+      },
+      "minimum_nights": {
+        "min": 1.0,
+        "max": 9999.0,
+        "missing_allowed": false
+      },
+      "maximum_nights": {
+        "min": 1.0,
+        "max": 10000000.0,
+        "missing_allowed": false
+      },
+      "amenity_count": {
+        "min": 0.0,
+        "max": 66.0,
+        "missing_allowed": false
+      },
+      "has_wifi": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": false
+      },
+      "has_kitchen": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": false
+      },
+      "has_air_conditioning": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": false
+      },
+      "has_pool": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": false
+      },
+      "has_free_parking": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": false
+      },
+      "has_washer": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": false
+      },
+      "has_dedicated_workspace": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": false
+      },
+      "has_elevator": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": false
+      },
+      "host_response_rate": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": true
+      },
+      "host_acceptance_rate": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": true
+      },
+      "host_total_listings_count": {
+        "min": 0.0,
+        "max": 1105.0,
+        "missing_allowed": true
+      },
+      "review_scores_rating": {
+        "min": 20.0,
+        "max": 100.0,
+        "missing_allowed": true
+      },
+      "review_scores_accuracy": {
+        "min": 2.0,
+        "max": 10.0,
+        "missing_allowed": true
+      },
+      "review_scores_cleanliness": {
+        "min": 2.0,
+        "max": 10.0,
+        "missing_allowed": true
+      },
+      "review_scores_checkin": {
+        "min": 2.0,
+        "max": 10.0,
+        "missing_allowed": true
+      },
+      "review_scores_communication": {
+        "min": 2.0,
+        "max": 10.0,
+        "missing_allowed": true
+      },
+      "review_scores_location": {
+        "min": 2.0,
+        "max": 10.0,
+        "missing_allowed": true
+      }
+    },
+    "categorical": {
+      "neighbourhood": {
+        "categories": [
+          "Batignolles-Monceau",
+          "Bourse",
+          "Buttes-Chaumont",
+          "Buttes-Montmartre",
+          "Elysee",
+          "Enclos-St-Laurent",
+          "Gobelins",
+          "Hotel-de-Ville",
+          "Louvre",
+          "Luxembourg",
+          "Menilmontant",
+          "Observatoire",
+          "Opera",
+          "Palais-Bourbon",
+          "Pantheon",
+          "Passy",
+          "Popincourt",
+          "Reuilly",
+          "Temple",
+          "Vaugirard"
+        ],
+        "missing_allowed": false
+      },
+      "property_type": {
+        "categories": [
+          "Barn",
+          "Boat",
+          "Camper/RV",
+          "Campsite",
+          "Casa particular",
+          "Cave",
+          "Dome house",
+          "Earth house",
+          "Entire apartment",
+          "Entire bed and breakfast",
+          "Entire bungalow",
+          "Entire chalet",
+          "Entire condominium",
+          "Entire cottage",
+          "Entire floor",
+          "Entire guest suite",
+          "Entire guesthouse",
+          "Entire home/apt",
+          "Entire house",
+          "Entire loft",
+          "Entire place",
+          "Entire serviced apartment",
+          "Entire townhouse",
+          "Entire villa",
+          "Houseboat",
+          "Island",
+          "Private room",
+          "Private room in apartment",
+          "Private room in bed and breakfast",
+          "Private room in boat",
+          "Private room in cabin",
+          "Private room in casa particular",
+          "Private room in condominium",
+          "Private room in earth house",
+          "Private room in guest suite",
+          "Private room in guesthouse",
+          "Private room in hostel",
+          "Private room in house",
+          "Private room in loft",
+          "Private room in nature lodge",
+          "Private room in serviced apartment",
+          "Private room in townhouse",
+          "Private room in villa",
+          "Room in aparthotel",
+          "Room in bed and breakfast",
+          "Room in boutique hotel",
+          "Room in hostel",
+          "Room in hotel",
+          "Room in serviced apartment",
+          "Shared room in apartment",
+          "Shared room in bed and breakfast",
+          "Shared room in boutique hotel",
+          "Shared room in cabin",
+          "Shared room in condominium",
+          "Shared room in guest suite",
+          "Shared room in guesthouse",
+          "Shared room in hostel",
+          "Shared room in house",
+          "Shared room in igloo",
+          "Shared room in loft",
+          "Shared room in serviced apartment",
+          "Shared room in tiny house",
+          "Shared room in townhouse",
+          "Tiny house",
+          "Treehouse"
+        ],
+        "missing_allowed": false
+      },
+      "room_type": {
+        "categories": [
+          "Entire place",
+          "Hotel room",
+          "Private room",
+          "Shared room"
+        ],
+        "missing_allowed": false
+      },
+      "instant_bookable": {
+        "categories": [
+          "f",
+          "t"
+        ],
+        "missing_allowed": false
+      },
+      "host_response_time": {
+        "categories": [
+          "a few days or more",
+          "within a day",
+          "within a few hours",
+          "within an hour"
+        ],
+        "missing_allowed": true
+      },
+      "host_is_superhost": {
+        "categories": [
+          "f",
+          "t"
+        ],
+        "missing_allowed": true
+      },
+      "host_has_profile_pic": {
+        "categories": [
+          "f",
+          "t"
+        ],
+        "missing_allowed": true
+      },
+      "host_identity_verified": {
+        "categories": [
+          "f",
+          "t"
+        ],
+        "missing_allowed": true
+      }
+    }
+  },
+  "sklearn_version": "1.9.1",
+  "created": "2026-12-12"
+}

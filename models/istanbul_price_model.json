@@ -1,0 +1,392 @@
+{
+  "city": "Istanbul",
+  "currency": "TRY",
+  "prediction": "advertised listing price in TRY (local currency, not converted)",
+  "model_type": "hist_gradient_boosting",
+  "model_settings": {
+    "learning_rate": 0.05,
+    "max_iter": 500,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "target_transform": "trained on log(1 + price); predictions are converted back to price",
+  "feature_groups": [
+    "property",
+    "location",
+    "booking",
+    "amenities",
+    "host",
+    "reviews"
+  ],
+  "numeric_features": [
+    "latitude",
+    "longitude",
+    "accommodates",
+    "bedrooms",
+    "minimum_nights",
+    "maximum_nights",
+    "amenity_count",
+    "has_wifi",
+    "has_kitchen",
+    "has_air_conditioning",
+    "has_pool",
+    "has_free_parking",
+    "has_washer",
+    "has_dedicated_workspace",
+    "has_elevator",
+    "host_response_rate",
+    "host_acceptance_rate",
+    "host_total_listings_count",
+    "review_scores_rating",
+    "review_scores_accuracy",
+    "review_scores_cleanliness",
+    "review_scores_checkin",
+    "review_scores_communication",
+    "review_scores_location"
+  ],
+  "categorical_features": [
+    "neighbourhood",
+    "property_type",
+    "room_type",
+    "instant_bookable",
+    "host_response_time",
+    "host_is_superhost",
+    "host_has_profile_pic",
+    "host_identity_verified"
+  ],
+  "trained_on": "training hosts of the final host-grouped split",
+  "split_seed": 2026,
+  "test_size": 0.2,
+  "train_listings": 19688,
+  "train_hosts": 10852,
+  "test_listings": 4829,
+  "test_hosts": 2713,
+  "training_price_p99": 3710.0,
+  "training_median_price": 250.0,
+  "cv_mae_mean": 305.7709571596736,
+  "test_mae": 324.10690356517773,
+  "test_rmse": 2977.060052503267,
+  "test_r2": 0.013635106096484995,
+  "test_mdape_pct": 32.567831821950286,
+  "test_ordinary_mae": 160.61176746334326,
+  "baseline_test_mae": 391.96003313315384,
+  "input_profile": {
+    "numeric": {
+      "latitude": {
+        "min": 40.81332,
+        "max": 41.48373,
+        "missing_allowed": false
+      },
+      "longitude": {
+        "min": 28.01899,
+        "max": 29.90896,
+        "missing_allowed": false
+      },
+      "accommodates": {
+        "min": 1.0,
+        "max": 16.0,
+        "missing_allowed": false
+      },
+      "bedrooms": {
+        "min": 1.0,
+        "max": 50.0,
+        "missing_allowed": true
+      },
+      "minimum_nights": {
+        "min": 1.0,
+        "max": 1000.0,
+        "missing_allowed": false
+      },
+      "maximum_nights": {
+        "min": 1.0,
+        "max": 2147483647.0,
+        "missing_allowed": false
+      },
+      "amenity_count": {
+        "min": 0.0,
+        "max": 87.0,
+        "missing_allowed": false
+      },
+      "has_wifi": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": false
+      },
+      "has_kitchen": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": false
+      },
+      "has_air_conditioning": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": false
+      },
+      "has_pool": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": false
+      },
+      "has_free_parking": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": false
+      },
+      "has_washer": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": false
+      },
+      "has_dedicated_workspace": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": false
+      },
+      "has_elevator": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": false
+      },
+      "host_response_rate": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": true
+      },
+      "host_acceptance_rate": {
+        "min": 0.0,
+        "max": 1.0,
+        "missing_allowed": true
+      },
+      "host_total_listings_count": {
+        "min": 0.0,
+        "max": 1360.0,
+        "missing_allowed": true
+      },
+      "review_scores_rating": {
+        "min": 20.0,
+        "max": 100.0,
+        "missing_allowed": true
+      },
+      "review_scores_accuracy": {
+        "min": 2.0,
+        "max": 10.0,
+        "missing_allowed": true
+      },
+      "review_scores_cleanliness": {
+        "min": 2.0,
+        "max": 10.0,
+        "missing_allowed": true
+      },
+      "review_scores_checkin": {
+        "min": 2.0,
+        "max": 10.0,
+        "missing_allowed": true
+      },
+      "review_scores_communication": {
+        "min": 2.0,
+        "max": 10.0,
+        "missing_allowed": true
+      },
+      "review_scores_location": {
+        "min": 2.0,
+        "max": 10.0,
+        "missing_allowed": true
+      }
+    },
+    "categorical": {
+      "neighbourhood": {
+        "categories": [
+          "Adalar",
+          "Arnavutkoy",
+          "Atasehir",
+          "Avcilar",
+          "Bagcilar",
+          "Bahcelievler",
+          "Bakirkoy",
+          "Basaksehir",
+          "Bayrampasa",
+          "Besiktas",
+          "Beykoz",
+          "Beylikduzu",
+          "Beyoglu",
+          "Buyukcekmece",
+          "Catalca",
+          "Cekmekoy",
+          "Esenler",
+          "Esenyurt",
+          "Eyup",
+          "Fatih",
+          "Gaziosmanpasa",
+          "Gungoren",
+          "Kadikoy",
+          "Kagithane",
+          "Kartal",
+          "Kucukcekmece",
+          "Maltepe",
+          "Pendik",
+          "Sancaktepe",
+          "Sariyer",
+          "Sile",
+          "Silivri",
+          "Sisli",
+          "Sultanbeyli",
+          "Sultangazi",
+          "Tuzla",
+          "Umraniye",
+          "Uskudar",
+          "Zeytinburnu"
+        ],
+        "missing_allowed": false
+      },
+      "property_type": {
+        "categories": [
+          "Boat",
+          "Camper/RV",
+          "Campsite",
+          "Casa particular",
+          "Castle",
+          "Dome house",
+          "Earth house",
+          "Entire apartment",
+          "Entire bed and breakfast",
+          "Entire bungalow",
+          "Entire chalet",
+          "Entire condominium",
+          "Entire cottage",
+          "Entire guest suite",
+          "Entire guesthouse",
+          "Entire home/apt",
+          "Entire hostel",
+          "Entire house",
+          "Entire loft",
+          "Entire place",
+          "Entire serviced apartment",
+          "Entire townhouse",
+          "Entire villa",
+          "Farm stay",
+          "Houseboat",
+          "Hut",
+          "Island",
+          "Lighthouse",
+          "Private room",
+          "Private room in apartment",
+          "Private room in bed and breakfast",
+          "Private room in boat",
+          "Private room in bungalow",
+          "Private room in cabin",
+          "Private room in camper/rv",
+          "Private room in casa particular",
+          "Private room in castle",
+          "Private room in chalet",
+          "Private room in condominium",
+          "Private room in earth house",
+          "Private room in farm stay",
+          "Private room in guest suite",
+          "Private room in guesthouse",
+          "Private room in hostel",
+          "Private room in house",
+          "Private room in houseboat",
+          "Private room in hut",
+          "Private room in loft",
+          "Private room in nature lodge",
+          "Private room in pension",
+          "Private room in pousada",
+          "Private room in serviced apartment",
+          "Private room in tent",
+          "Private room in tiny house",
+          "Private room in townhouse",
+          "Private room in treehouse",
+          "Private room in villa",
+          "Private room in yurt",
+          "Room in aparthotel",
+          "Room in bed and breakfast",
+          "Room in boutique hotel",
+          "Room in casa particular",
+          "Room in hostel",
+          "Room in hotel",
+          "Room in nature lodge",
+          "Room in pension",
+          "Room in serviced apartment",
+          "Shared room",
+          "Shared room in aparthotel",
+          "Shared room in apartment",
+          "Shared room in bed and breakfast",
+          "Shared room in boutique hotel",
+          "Shared room in cabin",
+          "Shared room in casa particular",
+          "Shared room in cave",
+          "Shared room in condominium",
+          "Shared room in earth house",
+          "Shared room in guest suite",
+          "Shared room in guesthouse",
+          "Shared room in hostel",
+          "Shared room in hotel",
+          "Shared room in house",
+          "Shared room in loft",
+          "Shared room in nature lodge",
+          "Shared room in pension",
+          "Shared room in serviced apartment",
+          "Shared room in tiny house",
+          "Shared room in townhouse",
+          "Shared room in villa",
+          "Shared room in yurt",
+          "Tent",
+          "Tiny house",
+          "Windmill"
+        ],
+        "missing_allowed": false
+      },
+      "room_type": {
+        "categories": [
+          "Entire place",
+          "Hotel room",
+          "Private room",
+          "Shared room"
+        ],
+        "missing_allowed": false
+      },
+      "instant_bookable": {
+        "categories": [
+          "f",
+          "t"
+        ],
+        "missing_allowed": false
+      },
+      "host_response_time": {
+        "categories": [
+          "a few days or more",
+          "within a day",
+          "within a few hours",
+          "within an hour"
+        ],
+        "missing_allowed": true
+      },
+      "host_is_superhost": {
+        "categories": [
+          "f",
+          "t"
+        ],
+        "missing_allowed": true
+      },
+      "host_has_profile_pic": {
+        "categories": [
+          "f",
+          "t"
+        ],
+        "missing_allowed": true
+      },
+      "host_identity_verified": {
+        "categories": [
+          "f",
+          "t"
+        ],
+        "missing_allowed": true
+      }
+    }
+  },
+  "sklearn_version": "1.9.1",
+  "created": "2026-12-12"
+}

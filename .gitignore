@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.idea/
+.ipynb_checkpoints/
+.DS_Store
+# Raw and derived datasets can be large; keep them out of Git.
+data/raw/*.csv
+data/external/*.csv
+outputs/
+models/*.joblib
+models/*.pkl
+
+data/processed/
